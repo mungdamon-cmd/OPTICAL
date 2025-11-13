@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的文件目录</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); color: #333; line-height: 1.6; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); overflow: hidden; }
+        header { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white; padding: 30px 25px; text-align: center; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; }
+        .subtitle { font-size: 1.1rem; opacity: 0.9; }
+        .search-box { margin: 20px 25px; position: relative; }
+        .search-box input { width: 100%; padding: 12px 20px; border: 2px solid #e1e5ee; border-radius: 50px; font-size: 1rem; transition: all 0.3s; }
+        .search-box input:focus { outline: none; border-color: #6a11cb; box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2); }
+        .file-list { padding: 10px 0; }
+        .file-item { display: flex; align-items: center; padding: 15px 25px; border-bottom: 1px solid #f0f0f0; transition: background 0.2s; }
+        .file-item:hover { background: #f8f9ff; }
+        .file-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 1.2rem; }
+        .folder { background: rgba(106, 17, 203, 0.1); color: #6a11cb; }
+        .pdf { background: rgba(255, 0, 0, 0.1); color: #ff0000; }
+        .image { background: rgba(0, 150, 255, 0.1); color: #0096ff; }
+        .file-info { flex: 1; }
+        .file-name { font-weight: 600; margin-bottom: 5px; }
+        .file-desc { font-size: 0.85rem; color: #6c757d; }
+        .file-size { color: #6c757d; font-size: 0.9rem; margin-right: 15px; }
+        footer { text-align: center; padding: 20px; color: #6c757d; font-size: 0.9rem; background: #f8f9fa; border-top: 1px solid #eaeaea; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的文件目录</h1>
+            <p class="subtitle">轻松管理和访问您的文件资源</p >
+        </header>
+        
+        <div class="search-box">
+            <input type="text" placeholder="搜索文件或文件夹...">
+        </div>
+        
+        <div class="file-list">
+            <div class="file-item">
+                <div class="file-icon folder">📁</div>
+                <div class="file-info">
+                    <div class="file-name">项目文档</div>
+                    <div class="file-desc">包含所有项目相关文档</div>
+                </div>
+                <div class="file-size">15个文件</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon folder">📁</div>
+                <div class="file-info">
+                    <div class="file-name">图片资源</div>
+                    <div class="file-desc">项目使用的所有图片文件</div>
+                </div>
+                <div class="file-size">8个文件</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon pdf">📄</div>
+                <div class="file-info">
+                    <div class="file-name">项目计划书.pdf</div>
+                    <div class="file-desc">详细的项目实施计划和时间表</div>
+                </div>
+                <div class="file-size">2.4 MB</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon image">🖼️</div>
+                <div class="file-info">
+                    <div class="file-name">产品原型图.jpg</div>
+                    <div class="file-desc">最终版产品设计原型图</div>
+                </div>
+                <div class="file-size">1.7 MB</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 我的文件目录 | 通过GitHub Pages部署</p >
+        </footer>
+    </div>
+
+    <script>
+        document.querySelector('.search-box input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            fileItems.forEach(item => {
+                const fileName = item.querySelector('.file-name').textContent.toLowerCase();
+                if (fileName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的文件目录</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); color: #333; line-height: 1.6; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); overflow: hidden; }
+        header { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white; padding: 30px 25px; text-align: center; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; }
+        .subtitle { font-size: 1.1rem; opacity: 0.9; }
+        .search-box { margin: 20px 25px; position: relative; }
+        .search-box input { width: 100%; padding: 12px 20px; border: 2px solid #e1e5ee; border-radius: 50px; font-size: 1rem; transition: all 0.3s; }
+        .search-box input:focus { outline: none; border-color: #6a11cb; box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2); }
+        .file-list { padding: 10px 0; }
+        .file-item { display: flex; align-items: center; padding: 15px 25px; border-bottom: 1px solid #f0f0f0; transition: background 0.2s; }
+        .file-item:hover { background: #f8f9ff; }
+        .file-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 1.2rem; }
+        .folder { background: rgba(106, 17, 203, 0.1); color: #6a11cb; }
+        .pdf { background: rgba(255, 0, 0, 0.1); color: #ff0000; }
+        .image { background: rgba(0, 150, 255, 0.1); color: #0096ff; }
+        .file-info { flex: 1; }
+        .file-name { font-weight: 600; margin-bottom: 5px; }
+        .file-desc { font-size: 0.85rem; color: #6c757d; }
+        .file-size { color: #6c757d; font-size: 0.9rem; margin-right: 15px; }
+        footer { text-align: center; padding: 20px; color: #6c757d; font-size: 0.9rem; background: #f8f9fa; border-top: 1px solid #eaeaea; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的文件目录</h1>
+            <p class="subtitle">轻松管理和访问您的文件资源</p >
+        </header>
+        
+        <div class="search-box">
+            <input type="text" placeholder="搜索文件或文件夹...">
+        </div>
+        
+        <div class="file-list">
+            <div class="file-item">
+                <div class="file-icon folder">📁</div>
+                <div class="file-info">
+                    <div class="file-name">项目文档</div>
+                    <div class="file-desc">包含所有项目相关文档</div>
+                </div>
+                <div class="file-size">15个文件</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon folder">📁</div>
+                <div class="file-info">
+                    <div class="file-name">图片资源</div>
+                    <div class="file-desc">项目使用的所有图片文件</div>
+                </div>
+                <div class="file-size">8个文件</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon pdf">📄</div>
+                <div class="file-info">
+                    <div class="file-name">项目计划书.pdf</div>
+                    <div class="file-desc">详细的项目实施计划和时间表</div>
+                </div>
+                <div class="file-size">2.4 MB</div>
+            </div>
+            
+            <div class="file-item">
+                <div class="file-icon image">🖼️</div>
+                <div class="file-info">
+                    <div class="file-name">产品原型图.jpg</div>
+                    <div class="file-desc">最终版产品设计原型图</div>
+                </div>
+                <div class="file-size">1.7 MB</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 我的文件目录 | 通过GitHub Pages部署</p >
+        </footer>
+    </div>
+
+    <script>
+        document.querySelector('.search-box input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            fileItems.forEach(item => {
+                const fileName = item.querySelector('.file-name').textContent.toLowerCase();
+                if (fileName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
